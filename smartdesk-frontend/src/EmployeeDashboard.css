@@ -1,0 +1,226 @@
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+  background: #102c50;
+  color: white;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  text-align: left;
+  font-size: 25px;
+  color: white;
+}
+
+.dashboard-header p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.logout-button {
+  padding: 10px 20px;
+  border: 1px solid white;
+  border-radius: 7px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.dashboard-content {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.dashboard-content > h2 {
+  text-align: left;
+  color: #102c50;
+  font-size: 27px;
+}
+
+.dashboard-subtitle {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card span {
+  display: block;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  color: #1764a5;
+  font-size: 30px;
+}
+
+.tickets-section {
+  margin-top: 35px;
+}
+
+.tickets-section h2 {
+  color: #102c50;
+}
+
+.ticket-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 18px;
+  background: white;
+  border-radius: 10px;
+}
+
+.ticket-card h3 {
+  margin: 0 0 8px;
+  color: #102c50;
+  font-size: 16px;
+}
+
+.ticket-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.ticket-status {
+  color: #1764a5;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dashboard-error {
+  color: #dc2626;
+}
+
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.create-ticket-button {
+  padding: 12px 20px;
+  background: #1764a5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.create-ticket-button:hover {
+  background: #104c83;
+}
+
+.create-ticket-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.create-ticket-form {
+  margin-top: 25px;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.create-ticket-form h2 {
+  color: #102c50;
+  margin-top: 0;
+}
+
+.create-ticket-form label {
+  display: block;
+  margin: 15px 0 7px;
+  color: #24364b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.create-ticket-form input,
+.create-ticket-form textarea,
+.create-ticket-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.create-ticket-form textarea {
+  resize: vertical;
+}
+
+.ticket-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel-button {
+  padding: 12px 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  cursor: pointer;
+}
+
+.success-message {
+  margin-top: 15px;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.clickable-ticket {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clickable-ticket:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.clickable-ticket small {
+  display: block;
+  margin-top: 8px;
+  color: #1764a5;
+}
+

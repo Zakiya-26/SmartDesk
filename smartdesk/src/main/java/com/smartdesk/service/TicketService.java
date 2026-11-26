@@ -34,6 +34,12 @@ public class TicketService {
                         HttpStatus.NOT_FOUND,
                         "Ticket not found"));
 
+        // Null agentId means unassign the ticket
+        if (agentId == null) {
+            ticket.setAgentId(null);
+            return ticketRepository.save(ticket);
+        }
+
         User agent = userRepository.findById(agentId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,

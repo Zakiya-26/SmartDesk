@@ -1,0 +1,130 @@
+
+.ticket-details-page {
+  min-height: 100vh;
+  padding: 35px 6%;
+  background: #f1f5f9;
+}
+
+.back-button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #e2e8f0;
+  color: #102c50;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ticket-details-card,
+.comments-section {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.ticket-details-card h1,
+.comments-section h2 {
+  color: #102c50;
+}
+
+.ticket-information {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+  margin: 25px 0;
+}
+
+.ticket-information p {
+  color: #475569;
+}
+
+.ticket-details-card h3 {
+  color: #102c50;
+}
+
+.ticket-description {
+  color: #475569;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.comments-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.comment-card {
+  padding: 16px;
+  background: #f8fafc;
+  border-left: 4px solid #1764a5;
+  border-radius: 7px;
+}
+
+.comment-card p {
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+.comment-card small {
+  color: #64748b;
+}
+
+.comment-form {
+  margin-top: 25px;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #24364b;
+  font-weight: 600;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.comment-submit-button {
+  margin-top: 14px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1764a5;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.comment-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.details-error {
+  color: #dc2626;
+}
+
+.details-success {
+  color: #15803d;
+}
+
+@media (max-width: 600px) {
+  .ticket-information {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-details-card,
+  .comments-section {
+    padding: 20px;
+  }
+}

@@ -1,5 +1,6 @@
 
 package com.smartdesk.controller;
+
 import jakarta.validation.Valid;
 
 import com.smartdesk.entity.User;
@@ -35,8 +36,8 @@ public class TicketController {
     @PostMapping
     @PreAuthorize("hasAnyRole('EMPLOYEE', 'ADMIN')")
     public Ticket createTicket(
-        @Valid @RequestBody Ticket ticket,
-        Authentication authentication) {
+            @Valid @RequestBody Ticket ticket,
+            Authentication authentication) {
 
         User loggedInUser = (User) authentication.getPrincipal();
         ticket.setEmployeeId(loggedInUser.getId());
@@ -78,7 +79,8 @@ public class TicketController {
 
         String role = loggedInUser.getRole();
 
-        if ("ADMIN".equals(role)) return ticket;
+        if ("ADMIN".equals(role))
+            return ticket;
 
         if ("EMPLOYEE".equals(role)
                 && loggedInUser.getId().equals(ticket.getEmployeeId())) {
@@ -107,7 +109,8 @@ public class TicketController {
     @PreAuthorize("hasRole('ADMIN')")
     public Ticket assignTicket(
             @PathVariable Long id,
-            @RequestParam Long agentId) {
+            @RequestParam(required = false) Long agentId) {
+
         return ticketService.assignTicket(id, agentId);
     }
 
@@ -152,12 +155,11 @@ public class TicketController {
 
         String role = loggedInUser.getRole();
 
-        boolean canAccess =
-                "ADMIN".equals(role)
+        boolean canAccess = "ADMIN".equals(role)
                 || ("EMPLOYEE".equals(role)
-                    && loggedInUser.getId().equals(ticket.getEmployeeId()))
+                        && loggedInUser.getId().equals(ticket.getEmployeeId()))
                 || ("AGENT".equals(role)
-                    && loggedInUser.getId().equals(ticket.getAgentId()));
+                        && loggedInUser.getId().equals(ticket.getAgentId()));
 
         if (!canAccess) {
             throw new ResponseStatusException(
@@ -189,12 +191,11 @@ public class TicketController {
 
         String role = loggedInUser.getRole();
 
-        boolean canAccess =
-                "ADMIN".equals(role)
+        boolean canAccess = "ADMIN".equals(role)
                 || ("EMPLOYEE".equals(role)
-                    && loggedInUser.getId().equals(ticket.getEmployeeId()))
+                        && loggedInUser.getId().equals(ticket.getEmployeeId()))
                 || ("AGENT".equals(role)
-                    && loggedInUser.getId().equals(ticket.getAgentId()));
+                        && loggedInUser.getId().equals(ticket.getAgentId()));
 
         if (!canAccess) {
             throw new ResponseStatusException(
