@@ -3,6 +3,7 @@ import { useState } from 'react'
 import './App.css'
 import EmployeeDashboard from './EmployeeDashboard'
 import AdminDashboard from './AdminDashboard'
+import AgentDashboard from './AgentDashboard'
 function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -114,21 +115,10 @@ function App() {
 
     if (user.role === 'AGENT') {
       return (
-        <main className="login-page">
-          <section className="login-card">
-            <h1>Welcome, {user.name}!</h1>
-            <p className="subtitle">
-              You are logged in as AGENT.
-            </p>
-            <p>Your dashboard is coming soon.</p>
-            <button
-              className="login-button"
-              onClick={handleLogout}
-            >
-              Sign Out
-            </button>
-          </section>
-        </main>
+        <AgentDashboard
+          user={user}
+          onLogout={handleLogout}
+        />
       )
     }
 

@@ -1,0 +1,141 @@
+
+.agent-dashboard {
+    min-height: 100vh;
+    background: #f4f7fc;
+    font-family: Arial, sans-serif;
+}
+
+.agent-header {
+    background: #142b4a;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.agent-header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.agent-header p {
+    margin: 5px 0 0;
+    color: #cbd5e1;
+}
+
+.agent-header button {
+    margin-left: 20px;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #142b4a;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.agent-header button:hover {
+    background: #dbeafe;
+}
+
+.agent-content {
+    padding: 30px 40px;
+}
+
+.agent-content > h2 {
+    color: #142b4a;
+    margin-bottom: 8px;
+}
+
+.agent-content > p {
+    color: #64748b;
+}
+
+.agent-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.agent-stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.agent-stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.agent-stat-card p {
+    color: #142b4a;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.agent-tickets {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.agent-tickets h2 {
+    color: #142b4a;
+    margin-top: 0;
+}
+
+.agent-ticket-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.agent-ticket-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.agent-ticket-card h3 {
+    color: #1e40af;
+    margin-top: 0;
+}
+
+.agent-ticket-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .agent-header {
+        padding: 18px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .agent-content {
+        padding: 20px;
+    }
+
+    .agent-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .agent-ticket-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .agent-stats {
+        grid-template-columns: 1fr;
+    }
+}
