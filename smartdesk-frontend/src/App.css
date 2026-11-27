@@ -161,3 +161,9 @@ form input:focus {
     padding: 28px 22px;
   }
 }
+.success-message {
+  color: #15803d;
+  font-size: 14px;
+  margin: 10px 0;
+  text-align: center;
+}

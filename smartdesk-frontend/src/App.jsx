@@ -4,14 +4,18 @@ import './App.css'
 import EmployeeDashboard from './EmployeeDashboard'
 import AdminDashboard from './AdminDashboard'
 import AgentDashboard from './AgentDashboard'
-import { API_BASE_URL } from "./api";
+import { API_BASE_URL } from './api'
+
 function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [name, setName] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+  const [isRegistering, setIsRegistering] = useState(false)
 
   const [user, setUser] = useState(() => {
     const savedUser =
@@ -24,6 +28,7 @@ function App() {
   const handleLogin = async (e) => {
     e.preventDefault()
     setError('')
+    setSuccess('')
 
     if (!email || !password) {
       setError('Please enter your email and password.')
@@ -59,13 +64,11 @@ function App() {
         role: data.role,
       }
 
-      // Clear any previous login
       localStorage.removeItem('token')
       localStorage.removeItem('user')
       sessionStorage.removeItem('token')
       sessionStorage.removeItem('user')
 
-      // Save the new login
       const storage = rememberMe ? localStorage : sessionStorage
 
       storage.setItem('token', data.token)
@@ -73,11 +76,57 @@ function App() {
 
       setUser(loggedInUser)
       setPassword('')
-
     } catch (err) {
-      setError(
-        err.message || 'Unable to connect to the server.'
+      setError(err.message || 'Unable to connect to the server.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleRegister = async (e) => {
+    e.preventDefault()
+    setError('')
+    setSuccess('')
+
+    if (!name.trim() || !email.trim() || !password) {
+      setError('Please fill in all fields.')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/users/register`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            email: email.trim(),
+            password,
+            role: 'EMPLOYEE',
+          }),
+        }
       )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || 'Registration failed. Please try again.'
+        )
+      }
+
+      setIsRegistering(false)
+      setName('')
+      setPassword('')
+      setShowPassword(false)
+      setSuccess('Account created successfully! Please sign in.')
+    } catch (err) {
+      setError(err.message || 'Unable to connect to the server.')
     } finally {
       setLoading(false)
     }
@@ -93,36 +142,21 @@ function App() {
     setEmail('')
     setPassword('')
     setError('')
+    setSuccess('')
   }
 
-  // Show the correct screen based on the logged-in user's role
   if (user) {
     if (user.role === 'EMPLOYEE') {
-      return (
-        <EmployeeDashboard
-          user={user}
-          onLogout={handleLogout}
-        />
-      )
+      return <EmployeeDashboard user={user} onLogout={handleLogout} />
     }
+
     if (user.role === 'ADMIN') {
-      return (
-        <AdminDashboard
-          user={user}
-          onLogout={handleLogout}
-        />
-      )
+      return <AdminDashboard user={user} onLogout={handleLogout} />
     }
 
     if (user.role === 'AGENT') {
-      return (
-        <AgentDashboard
-          user={user}
-          onLogout={handleLogout}
-        />
-      )
+      return <AgentDashboard user={user} onLogout={handleLogout} />
     }
-
 
     return (
       <main className="login-page">
@@ -149,15 +183,31 @@ function App() {
           IT HELPDESK MANAGEMENT SYSTEM
         </p>
 
-        <h1>Welcome back</h1>
+        <h1>{isRegistering ? 'Create your account' : 'Welcome back'}</h1>
+
         <p className="subtitle">
-          Your IT support, simplified.
+          {isRegistering
+            ? 'Join SmartDesk and manage your IT support.'
+            : 'Your IT support, simplified.'}
         </p>
 
-        <form onSubmit={handleLogin}>
+        <form onSubmit={isRegistering ? handleRegister : handleLogin}>
+
+          {isRegistering && (
+            <>
+              <label htmlFor="name">Full name</label>
+              <input
+                id="name"
+                type="text"
+                placeholder="Enter your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </>
+          )}
 
           <label htmlFor="email">Email address</label>
-
           <input
             id="email"
             type="email"
@@ -182,39 +232,43 @@ function App() {
           <input
             id="password"
             type={showPassword ? 'text' : 'password'}
-            placeholder="Enter your password"
+            placeholder={isRegistering ? 'Create a password' : 'Enter your password'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
 
-          <div className="form-options">
+          {!isRegistering && (
+            <div className="form-options">
+              <label className="remember">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                />
+                Remember me
+              </label>
 
-            <label className="remember">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-              />
-              Remember me
-            </label>
-
-            <button
-              type="button"
-              className="text-button"
-              onClick={() =>
-                setError(
-                  'Please contact your administrator to reset your password.'
-                )
-              }
-            >
-              Forgot password?
-            </button>
-
-          </div>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() =>
+                  setError(
+                    'Please contact your administrator to reset your password.'
+                  )
+                }
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
 
           {error && (
             <p className="error-message">{error}</p>
+          )}
+
+          {success && (
+            <p className="success-message">{success}</p>
           )}
 
           <button
@@ -222,13 +276,37 @@ function App() {
             type="submit"
             disabled={loading}
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading
+              ? (isRegistering ? 'Creating account...' : 'Signing in...')
+              : (isRegistering ? 'Create Account' : 'Sign In')}
           </button>
 
         </form>
 
         <p className="footer-text">
-          Secure access to your IT support workspace.
+          {isRegistering
+            ? 'Your account will be created with Employee access.'
+            : 'Secure access to your IT support workspace.'}
+        </p>
+
+        <p className="footer-text">
+          {isRegistering
+            ? 'Already have an account? '
+            : "Don't have an account? "}
+
+          <button
+            type="button"
+            className="text-button"
+            onClick={() => {
+              setIsRegistering(!isRegistering)
+              setError('')
+              setSuccess('')
+              setPassword('')
+              setShowPassword(false)
+            }}
+          >
+            {isRegistering ? 'Sign In' : 'Create an account'}
+          </button>
         </p>
 
       </section>
