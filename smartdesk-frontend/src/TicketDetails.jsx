@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import './TicketDetails.css'
+import { API_BASE_URL } from "./api";
 
 function TicketDetails({ ticketId, onBack }) {
   const [ticket, setTicket] = useState(null)
@@ -23,14 +24,15 @@ function TicketDetails({ ticketId, onBack }) {
         Authorization: `Bearer ${token}`,
       }
 
+
       const [ticketResponse, commentsResponse] = await Promise.all([
-        fetch(`http://localhost:8080/api/tickets/${ticketId}`, {
+        fetch(`${API_BASE_URL}/api/tickets/${ticketId}`, {
           headers,
         }),
-        fetch(`http://localhost:8080/api/tickets/${ticketId}/comments`, {
+        fetch(`${API_BASE_URL}/api/tickets/${ticketId}/comments`, {
           headers,
         }),
-      ])
+      ]);
 
       if (!ticketResponse.ok || !commentsResponse.ok) {
         throw new Error('Unable to load ticket details.')
@@ -66,8 +68,9 @@ function TicketDetails({ ticketId, onBack }) {
     setSuccess('')
 
     try {
+
       const response = await fetch(
-        `http://localhost:8080/api/tickets/${ticketId}/comments`,
+        `${API_BASE_URL}/api/tickets/${ticketId}/comments`,
         {
           method: 'POST',
           headers: {
@@ -78,7 +81,8 @@ function TicketDetails({ ticketId, onBack }) {
             message: message.trim(),
           }),
         }
-      )
+      );
+
 
       const data = await response.json()
 

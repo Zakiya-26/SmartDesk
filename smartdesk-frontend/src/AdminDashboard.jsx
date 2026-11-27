@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import './AdminDashboard.css'
+import { API_BASE_URL } from "./api";
 
 function AdminDashboard({ user, onLogout }) {
     const [stats, setStats] = useState({
@@ -36,18 +37,19 @@ function AdminDashboard({ user, onLogout }) {
                 Authorization: `Bearer ${token}`,
             }
 
+
             const [statsResponse, ticketsResponse, usersResponse] =
                 await Promise.all([
-                    fetch('http://localhost:8080/api/dashboard/admin', {
+                    fetch(`${API_BASE_URL}/api/dashboard/admin`, {
                         headers,
                     }),
-                    fetch('http://localhost:8080/api/tickets', {
+                    fetch(`${API_BASE_URL}/api/tickets`, {
                         headers,
                     }),
-                    fetch('http://localhost:8080/api/users', {
+                    fetch(`${API_BASE_URL}/api/users`, {
                         headers,
                     }),
-                ])
+                ]);
 
             if (
                 !statsResponse.ok ||
@@ -92,16 +94,18 @@ function AdminDashboard({ user, onLogout }) {
         setAssignMessage('')
 
         try {
+
             const url = selectedAgentId === null
-                ? `http://localhost:8080/api/tickets/${ticketId}/assign`
-                : `http://localhost:8080/api/tickets/${ticketId}/assign?agentId=${selectedAgentId}`
+                ? `${API_BASE_URL}/api/tickets/${ticketId}/assign`
+                : `${API_BASE_URL}/api/tickets/${ticketId}/assign?agentId=${selectedAgentId}`;
 
             const response = await fetch(url, {
                 method: 'PATCH',
                 headers: {
                     Authorization: `Bearer ${getToken()}`,
                 },
-            })
+            });
+
 
             const data = await response.json()
 

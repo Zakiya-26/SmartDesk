@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import './EmployeeDashboard.css'
 import TicketDetails from './TicketDetails'
+import { API_BASE_URL } from "./api";
 
 function EmployeeDashboard({ user, onLogout }) {
   const [stats, setStats] = useState({
@@ -44,14 +45,16 @@ function EmployeeDashboard({ user, onLogout }) {
         Authorization: `Bearer ${token}`,
       }
 
+
       const [statsResponse, ticketsResponse] = await Promise.all([
-        fetch('http://localhost:8080/api/dashboard/employee', {
+        fetch(`${API_BASE_URL}/api/dashboard/employee`, {
           headers,
         }),
-        fetch('http://localhost:8080/api/tickets/my', {
+        fetch(`${API_BASE_URL}/api/tickets/my`, {
           headers,
         }),
-      ])
+      ]);
+
 
       if (!statsResponse.ok || !ticketsResponse.ok) {
         throw new Error('Could not load dashboard data.')
@@ -90,8 +93,9 @@ function EmployeeDashboard({ user, onLogout }) {
     setSuccess('')
 
     try {
+
       const response = await fetch(
-        'http://localhost:8080/api/tickets',
+        `${API_BASE_URL}/api/tickets`,
         {
           method: 'POST',
           headers: {
@@ -100,7 +104,7 @@ function EmployeeDashboard({ user, onLogout }) {
           },
           body: JSON.stringify(formData),
         }
-      )
+      );
 
       const data = await response.json()
 

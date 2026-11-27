@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './AgentDashboard.css'
 import TicketDetails from './TicketDetails'
-
+import { API_BASE_URL } from "./api";
 function AgentDashboard({ user, onLogout }) {
     const [stats, setStats] = useState({
         assignedTickets: 0,
@@ -36,14 +36,16 @@ function AgentDashboard({ user, onLogout }) {
                 Authorization: `Bearer ${token}`,
             }
 
+
             const [statsResponse, ticketsResponse] = await Promise.all([
-                fetch('http://localhost:8080/api/dashboard/agent', {
+                fetch(`${API_BASE_URL}/api/dashboard/agent`, {
                     headers,
                 }),
-                fetch('http://localhost:8080/api/tickets/assigned', {
+                fetch(`${API_BASE_URL}/api/tickets/assigned`, {
                     headers,
                 }),
-            ])
+            ]);
+
 
             if (!statsResponse.ok || !ticketsResponse.ok) {
                 throw new Error('Unable to load agent dashboard.')
@@ -63,15 +65,17 @@ function AgentDashboard({ user, onLogout }) {
 
     const handleStatusChange = async (ticketId, newStatus) => {
         try {
+
             const response = await fetch(
-                `http://localhost:8080/api/tickets/${ticketId}/status?status=${newStatus}`,
+                `${API_BASE_URL}/api/tickets/${ticketId}/status?status=${newStatus}`,
                 {
                     method: 'PATCH',
                     headers: {
                         Authorization: `Bearer ${getToken()}`,
                     },
                 }
-            )
+            );
+
 
             if (!response.ok) {
                 throw new Error('Unable to update ticket status.')

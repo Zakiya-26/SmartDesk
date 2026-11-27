@@ -4,6 +4,7 @@ import './App.css'
 import EmployeeDashboard from './EmployeeDashboard'
 import AdminDashboard from './AdminDashboard'
 import AgentDashboard from './AgentDashboard'
+import { API_BASE_URL } from "./api";
 function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -33,7 +34,7 @@ function App() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/users/login',
+        `${API_BASE_URL}/api/users/login`,
         {
           method: 'POST',
           headers: {
